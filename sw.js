@@ -1,5 +1,5 @@
 // Service worker: cache vỏ app để mở nhanh và mở được khi mạng yếu.
-const CACHE = 'pgbt-v4';
+const CACHE = 'pgbt-v5';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest']))); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
